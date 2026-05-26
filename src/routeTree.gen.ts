@@ -11,6 +11,7 @@
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as WorklogsRouteImport } from './routes/worklogs'
 import { Route as ProjectsRouteImport } from './routes/projects'
+import { Route as DeadlinesRouteImport } from './routes/deadlines'
 import { Route as IndexRouteImport } from './routes/index'
 
 const WorklogsRoute = WorklogsRouteImport.update({
@@ -23,6 +24,11 @@ const ProjectsRoute = ProjectsRouteImport.update({
   path: '/projects',
   getParentRoute: () => rootRouteImport,
 } as any)
+const DeadlinesRoute = DeadlinesRouteImport.update({
+  id: '/deadlines',
+  path: '/deadlines',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
@@ -31,30 +37,34 @@ const IndexRoute = IndexRouteImport.update({
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/deadlines': typeof DeadlinesRoute
   '/projects': typeof ProjectsRoute
   '/worklogs': typeof WorklogsRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/deadlines': typeof DeadlinesRoute
   '/projects': typeof ProjectsRoute
   '/worklogs': typeof WorklogsRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/deadlines': typeof DeadlinesRoute
   '/projects': typeof ProjectsRoute
   '/worklogs': typeof WorklogsRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/projects' | '/worklogs'
+  fullPaths: '/' | '/deadlines' | '/projects' | '/worklogs'
   fileRoutesByTo: FileRoutesByTo
-  to: '/' | '/projects' | '/worklogs'
-  id: '__root__' | '/' | '/projects' | '/worklogs'
+  to: '/' | '/deadlines' | '/projects' | '/worklogs'
+  id: '__root__' | '/' | '/deadlines' | '/projects' | '/worklogs'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  DeadlinesRoute: typeof DeadlinesRoute
   ProjectsRoute: typeof ProjectsRoute
   WorklogsRoute: typeof WorklogsRoute
 }
@@ -75,6 +85,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof ProjectsRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/deadlines': {
+      id: '/deadlines'
+      path: '/deadlines'
+      fullPath: '/deadlines'
+      preLoaderRoute: typeof DeadlinesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/': {
       id: '/'
       path: '/'
@@ -87,6 +104,7 @@ declare module '@tanstack/react-router' {
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  DeadlinesRoute: DeadlinesRoute,
   ProjectsRoute: ProjectsRoute,
   WorklogsRoute: WorklogsRoute,
 }
