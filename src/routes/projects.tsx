@@ -122,17 +122,15 @@ function Page() {
         </table>
       </div>
 
-      <ProjectSheet value={editing} onCancel={() => setEditing(null)} onSave={save} />
+      {editing && <ProjectSheet key={editing.id} value={editing} onCancel={() => setEditing(null)} onSave={save} />}
     </div>
   );
 }
 
 function ProjectSheet({ value, onCancel, onSave }: {
-  value: Project | null; onCancel: () => void; onSave: (p: Project) => void;
+  value: Project; onCancel: () => void; onSave: (p: Project) => void;
 }) {
-  const [draft, setDraft] = useState<Project | null>(value);
-  if (value && (!draft || draft.id !== value.id)) setDraft(value);
-  if (!draft || !value) return <Sheet open={false} onOpenChange={(o) => !o && onCancel()}><SheetContent /></Sheet>;
+  const [draft, setDraft] = useState<Project>(value);
   const upd = <K extends keyof Project>(k: K, v: Project[K]) => setDraft({ ...draft, [k]: v });
 
   return (
