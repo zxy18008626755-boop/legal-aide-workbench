@@ -46,9 +46,11 @@ export function useList<T extends TableName>(table: T) {
     enabled: !!user,
     queryFn: async () => {
       const order = ORDER_BY[table]!;
-      const { data, error } = await supabase.from(table).select("*").order(order.column, { ascending: order.ascending });
+      const { data, error } = await (supabase.from(table) as any)
+        .select("*")
+        .order(order.column, { ascending: order.ascending });
       if (error) throw error;
-      return data as Tables[T]["Row"][];
+      return (data ?? []) as Tables[T]["Row"][];
     },
   });
 }
@@ -57,17 +59,18 @@ export function useUpsert<T extends TableName>(table: T) {
   const qc = useQueryClient();
   const { user } = useAuth();
   return useMutation({
-    mutationFn: async (record: Partial<Tables[T]["Row"]> & { id?: string }) => {
+    mutationFn: async (record: Record<string, any> & { id?: string }) => {
       if (!user) throw new Error("未登录");
-      const payload = { ...record, owner_id: user.id } as any;
-      // Remove undefined to let DB defaults apply
+      const payload: Record<string, any> = { ...record, owner_id: user.id };
       Object.keys(payload).forEach((k) => payload[k] === undefined && delete payload[k]);
       if (record.id) {
-        const { error } = await supabase.from(table).update(payload).eq("id", record.id);
+        const id = record.id;
+        delete payload.id;
+        const { error } = await (supabase.from(table) as any).update(payload).eq("id", id);
         if (error) throw error;
       } else {
         delete payload.id;
-        const { error } = await supabase.from(table).insert(payload);
+        const { error } = await (supabase.from(table) as any).insert(payload);
         if (error) throw error;
       }
     },
@@ -83,7 +86,7 @@ export function useRemove<T extends TableName>(table: T) {
   const qc = useQueryClient();
   return useMutation({
     mutationFn: async (id: string) => {
-      const { error } = await supabase.from(table).delete().eq("id", id);
+      const { error } = await (supabase.from(table) as any).delete().eq("id", id);
       if (error) throw error;
     },
     onSuccess: () => {
@@ -93,6 +96,7 @@ export function useRemove<T extends TableName>(table: T) {
     onError: (e: any) => toast.error(e.message ?? "删除失败"),
   });
 }
+
 
 // ============ Utilities ============
 export const todayStr = () => new Date().toISOString().slice(0, 10);
