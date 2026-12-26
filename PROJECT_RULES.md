@@ -6,7 +6,8 @@
 
 - `src/main`：Electron 主进程代码，只在这里访问 Node、Electron、文件系统和系统能力。
 - `src/main/ipc`：IPC handler 注册目录，负责把主进程能力暴露给 preload。
-- `src/main/preload.ts`：唯一的 renderer 安全桥，只通过 `window.legalAide` 暴露有限 API。
+- `src/main/preload.ts`：通过 `window.legalAide` 向 renderer 暴露有限的 IPC API。
+- `src/main/api-server.ts`：主进程内的 loopback HTTP API，供 renderer 的部分功能使用。
 - `src/db/connection.ts`：SQLite 连接、PRAGMA 等初始化。
 - `src/db/migrate.ts`：迁移执行器。
 - `src/db/repositories`：唯一允许写业务 SQL 的目录。
@@ -24,7 +25,7 @@
 - 页面组件不得直接写 SQL，也不得直接访问 Electron IPC。
 - Renderer 业务逻辑统一放在 `src/renderer/services`。
 - 数据库访问统一放在 `src/db/repositories`。
-- 主进程可以调用 repository；renderer 必须通过 `window.legalAide` 调用 preload 暴露的 API。
+- 主进程可以调用 repository；renderer 通过服务层调用 `window.legalAide` 暴露的 IPC API 或本地 HTTP API，不直接访问数据库。
 - AI API Key 只允许在后端读取；renderer 不得直接读取 `.env` 或持有密钥，AI 调用统一走 `/api/ai/*` 后端接口。
 - 新增业务表必须先新增 `migrations/*.sql`，再新增/调整 repository 和 shared type。
 - 不要把旧的云端部署、Cloudflare Worker、TanStack Start SSR 重新引入项目。
