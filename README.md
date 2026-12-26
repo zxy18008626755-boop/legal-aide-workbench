@@ -1,8 +1,25 @@
-# 律师综合工作台账系统（本地单机版）
+# Legal Aide Workbench
+
+**律师综合工作台账系统 · 本地单机版**
+
+A local desktop workbench for legal practitioners to organize matters, tasks, deadlines, work logs and documents. Built with Electron, React, TypeScript and SQLite.
 
 这是一个面向律师个人或小团队的本地工作台账系统，用于管理项目/案件、工作日志、法律时限、待办事项、文书成果、风险事项、沟通记录和费用报销。
 
 当前架构为 Electron + React + SQLite + 本地文件夹存储。应用不使用 Supabase，也不使用邮箱/密码登录系统。
+
+[启动](#启动) · [构建](#构建) · [AI 配置](#ai-配置) · [开发约束](#开发约束) · [维护规则](PROJECT_RULES.md)
+
+## Architecture / 架构概览
+
+| Layer | Responsibility | Location |
+| --- | --- | --- |
+| Renderer | React pages and business services | `src/routes`, `src/renderer/services` |
+| Desktop | Electron main process and IPC handlers | `src/main`, `src/main/ipc` |
+| Data | Repositories and SQLite migrations | `src/db/repositories`, `migrations` |
+| Shared | Types and constants | `src/shared` |
+
+Local business data is stored in Electron's `userData` directory (SQLite and files). AI configuration can point to an external provider; review sensitive content before sending it.
 
 ## 技术栈
 
