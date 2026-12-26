@@ -12,6 +12,23 @@ A local desktop workbench for legal practitioners to organize matters, tasks, de
 
 ## Architecture / 架构概览
 
+Data flow / 数据流（简化；不同功能使用不同通道）：
+
+```text
+React renderer
+  |-- preload / IPC --> resource, file and backup handlers
+  `-- loopback HTTP --> local API (repositories, file store, AI client)
+
+Electron main process
+  |-- repositories --> SQLite (userData/legal-aide.sqlite)
+  |-- file store   --> userData/files/
+  `-- AI client    --> configured model provider
+```
+
+
+代码入口：[main](src/main/main.ts) · [preload](src/main/preload.ts) · [API](src/main/api-server.ts) · [AI](src/main/ai-client.ts)
+
+
 | Layer | Responsibility | Location |
 | --- | --- | --- |
 | Renderer | React pages and business services | `src/routes`, `src/renderer/services` |
