@@ -1,0 +1,2 @@
+ALTER TABLE agent_fees ADD COLUMN finance_applied INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE agent_fees ADD COLUMN payment_received INTEGER NOT NULL DEFAULT 0;

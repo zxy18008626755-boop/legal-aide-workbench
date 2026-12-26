@@ -1,0 +1,1 @@
+ALTER TABLE agent_fees ADD COLUMN tax_reserve_rate REAL NOT NULL DEFAULT 0.10;

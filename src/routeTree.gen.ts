@@ -9,15 +9,29 @@
 // Additionally, you should also exclude this file from your linter and/or formatter to prevent it from being checked or modified.
 
 import { Route as rootRouteImport } from './routes/__root'
-import { Route as LoginRouteImport } from './routes/login'
 import { Route as AuthenticatedRouteImport } from './routes/_authenticated'
 import { Route as AuthenticatedIndexRouteImport } from './routes/_authenticated/index'
+import { Route as AuthenticatedWorklogsRouteImport } from './routes/_authenticated/worklogs'
+import { Route as AuthenticatedTodosRouteImport } from './routes/_authenticated/todos'
+import { Route as AuthenticatedSystemHealthRouteImport } from './routes/_authenticated/system-health'
+import { Route as AuthenticatedScheduleRouteImport } from './routes/_authenticated/schedule'
+import { Route as AuthenticatedRisksRouteImport } from './routes/_authenticated/risks'
+import { Route as AuthenticatedProjectsRouteImport } from './routes/_authenticated/projects'
+import { Route as AuthenticatedNoticesRouteImport } from './routes/_authenticated/notices'
+import { Route as AuthenticatedExpensesRouteImport } from './routes/_authenticated/expenses'
+import { Route as AuthenticatedDocumentsRouteImport } from './routes/_authenticated/documents'
+import { Route as AuthenticatedDeadlinesRouteImport } from './routes/_authenticated/deadlines'
+import { Route as AuthenticatedCommunicationsRouteImport } from './routes/_authenticated/communications'
+import { Route as AuthenticatedClaimsRouteImport } from './routes/_authenticated/claims'
+import { Route as AuthenticatedCaseTimelineRouteImport } from './routes/_authenticated/case-timeline'
+import { Route as AuthenticatedCaseOverviewRouteImport } from './routes/_authenticated/case-overview'
+import { Route as AuthenticatedCaseMajorEventsRouteImport } from './routes/_authenticated/case-major-events'
+import { Route as AuthenticatedCaseFlowRouteImport } from './routes/_authenticated/case-flow'
+import { Route as AuthenticatedCaseFilesRouteImport } from './routes/_authenticated/case-files'
+import { Route as AuthenticatedAssetsRouteImport } from './routes/_authenticated/assets'
+import { Route as AuthenticatedAiRouteImport } from './routes/_authenticated/ai'
+import { Route as AuthenticatedAgentFeesRouteImport } from './routes/_authenticated/agent-fees'
 
-const LoginRoute = LoginRouteImport.update({
-  id: '/login',
-  path: '/login',
-  getParentRoute: () => rootRouteImport,
-} as any)
 const AuthenticatedRoute = AuthenticatedRouteImport.update({
   id: '/_authenticated',
   getParentRoute: () => rootRouteImport,
@@ -27,43 +41,262 @@ const AuthenticatedIndexRoute = AuthenticatedIndexRouteImport.update({
   path: '/',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedWorklogsRoute = AuthenticatedWorklogsRouteImport.update({
+  id: '/worklogs',
+  path: '/worklogs',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedTodosRoute = AuthenticatedTodosRouteImport.update({
+  id: '/todos',
+  path: '/todos',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedSystemHealthRoute =
+  AuthenticatedSystemHealthRouteImport.update({
+    id: '/system-health',
+    path: '/system-health',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedScheduleRoute = AuthenticatedScheduleRouteImport.update({
+  id: '/schedule',
+  path: '/schedule',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedRisksRoute = AuthenticatedRisksRouteImport.update({
+  id: '/risks',
+  path: '/risks',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedProjectsRoute = AuthenticatedProjectsRouteImport.update({
+  id: '/projects',
+  path: '/projects',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedNoticesRoute = AuthenticatedNoticesRouteImport.update({
+  id: '/notices',
+  path: '/notices',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedExpensesRoute = AuthenticatedExpensesRouteImport.update({
+  id: '/expenses',
+  path: '/expenses',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedDocumentsRoute = AuthenticatedDocumentsRouteImport.update({
+  id: '/documents',
+  path: '/documents',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedDeadlinesRoute = AuthenticatedDeadlinesRouteImport.update({
+  id: '/deadlines',
+  path: '/deadlines',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedCommunicationsRoute =
+  AuthenticatedCommunicationsRouteImport.update({
+    id: '/communications',
+    path: '/communications',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedClaimsRoute = AuthenticatedClaimsRouteImport.update({
+  id: '/claims',
+  path: '/claims',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedCaseTimelineRoute =
+  AuthenticatedCaseTimelineRouteImport.update({
+    id: '/case-timeline',
+    path: '/case-timeline',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedCaseOverviewRoute =
+  AuthenticatedCaseOverviewRouteImport.update({
+    id: '/case-overview',
+    path: '/case-overview',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedCaseMajorEventsRoute =
+  AuthenticatedCaseMajorEventsRouteImport.update({
+    id: '/case-major-events',
+    path: '/case-major-events',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedCaseFlowRoute = AuthenticatedCaseFlowRouteImport.update({
+  id: '/case-flow',
+  path: '/case-flow',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedCaseFilesRoute = AuthenticatedCaseFilesRouteImport.update({
+  id: '/case-files',
+  path: '/case-files',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAssetsRoute = AuthenticatedAssetsRouteImport.update({
+  id: '/assets',
+  path: '/assets',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAiRoute = AuthenticatedAiRouteImport.update({
+  id: '/ai',
+  path: '/ai',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
+const AuthenticatedAgentFeesRoute = AuthenticatedAgentFeesRouteImport.update({
+  id: '/agent-fees',
+  path: '/agent-fees',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof AuthenticatedIndexRoute
-  '/login': typeof LoginRoute
+  '/agent-fees': typeof AuthenticatedAgentFeesRoute
+  '/ai': typeof AuthenticatedAiRoute
+  '/assets': typeof AuthenticatedAssetsRoute
+  '/case-files': typeof AuthenticatedCaseFilesRoute
+  '/case-flow': typeof AuthenticatedCaseFlowRoute
+  '/case-major-events': typeof AuthenticatedCaseMajorEventsRoute
+  '/case-overview': typeof AuthenticatedCaseOverviewRoute
+  '/case-timeline': typeof AuthenticatedCaseTimelineRoute
+  '/claims': typeof AuthenticatedClaimsRoute
+  '/communications': typeof AuthenticatedCommunicationsRoute
+  '/deadlines': typeof AuthenticatedDeadlinesRoute
+  '/documents': typeof AuthenticatedDocumentsRoute
+  '/expenses': typeof AuthenticatedExpensesRoute
+  '/notices': typeof AuthenticatedNoticesRoute
+  '/projects': typeof AuthenticatedProjectsRoute
+  '/risks': typeof AuthenticatedRisksRoute
+  '/schedule': typeof AuthenticatedScheduleRoute
+  '/system-health': typeof AuthenticatedSystemHealthRoute
+  '/todos': typeof AuthenticatedTodosRoute
+  '/worklogs': typeof AuthenticatedWorklogsRoute
 }
 export interface FileRoutesByTo {
-  '/login': typeof LoginRoute
+  '/agent-fees': typeof AuthenticatedAgentFeesRoute
+  '/ai': typeof AuthenticatedAiRoute
+  '/assets': typeof AuthenticatedAssetsRoute
+  '/case-files': typeof AuthenticatedCaseFilesRoute
+  '/case-flow': typeof AuthenticatedCaseFlowRoute
+  '/case-major-events': typeof AuthenticatedCaseMajorEventsRoute
+  '/case-overview': typeof AuthenticatedCaseOverviewRoute
+  '/case-timeline': typeof AuthenticatedCaseTimelineRoute
+  '/claims': typeof AuthenticatedClaimsRoute
+  '/communications': typeof AuthenticatedCommunicationsRoute
+  '/deadlines': typeof AuthenticatedDeadlinesRoute
+  '/documents': typeof AuthenticatedDocumentsRoute
+  '/expenses': typeof AuthenticatedExpensesRoute
+  '/notices': typeof AuthenticatedNoticesRoute
+  '/projects': typeof AuthenticatedProjectsRoute
+  '/risks': typeof AuthenticatedRisksRoute
+  '/schedule': typeof AuthenticatedScheduleRoute
+  '/system-health': typeof AuthenticatedSystemHealthRoute
+  '/todos': typeof AuthenticatedTodosRoute
+  '/worklogs': typeof AuthenticatedWorklogsRoute
   '/': typeof AuthenticatedIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/_authenticated': typeof AuthenticatedRouteWithChildren
-  '/login': typeof LoginRoute
+  '/_authenticated/agent-fees': typeof AuthenticatedAgentFeesRoute
+  '/_authenticated/ai': typeof AuthenticatedAiRoute
+  '/_authenticated/assets': typeof AuthenticatedAssetsRoute
+  '/_authenticated/case-files': typeof AuthenticatedCaseFilesRoute
+  '/_authenticated/case-flow': typeof AuthenticatedCaseFlowRoute
+  '/_authenticated/case-major-events': typeof AuthenticatedCaseMajorEventsRoute
+  '/_authenticated/case-overview': typeof AuthenticatedCaseOverviewRoute
+  '/_authenticated/case-timeline': typeof AuthenticatedCaseTimelineRoute
+  '/_authenticated/claims': typeof AuthenticatedClaimsRoute
+  '/_authenticated/communications': typeof AuthenticatedCommunicationsRoute
+  '/_authenticated/deadlines': typeof AuthenticatedDeadlinesRoute
+  '/_authenticated/documents': typeof AuthenticatedDocumentsRoute
+  '/_authenticated/expenses': typeof AuthenticatedExpensesRoute
+  '/_authenticated/notices': typeof AuthenticatedNoticesRoute
+  '/_authenticated/projects': typeof AuthenticatedProjectsRoute
+  '/_authenticated/risks': typeof AuthenticatedRisksRoute
+  '/_authenticated/schedule': typeof AuthenticatedScheduleRoute
+  '/_authenticated/system-health': typeof AuthenticatedSystemHealthRoute
+  '/_authenticated/todos': typeof AuthenticatedTodosRoute
+  '/_authenticated/worklogs': typeof AuthenticatedWorklogsRoute
   '/_authenticated/': typeof AuthenticatedIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/' | '/login'
+  fullPaths:
+    | '/'
+    | '/agent-fees'
+    | '/ai'
+    | '/assets'
+    | '/case-files'
+    | '/case-flow'
+    | '/case-major-events'
+    | '/case-overview'
+    | '/case-timeline'
+    | '/claims'
+    | '/communications'
+    | '/deadlines'
+    | '/documents'
+    | '/expenses'
+    | '/notices'
+    | '/projects'
+    | '/risks'
+    | '/schedule'
+    | '/system-health'
+    | '/todos'
+    | '/worklogs'
   fileRoutesByTo: FileRoutesByTo
-  to: '/login' | '/'
-  id: '__root__' | '/_authenticated' | '/login' | '/_authenticated/'
+  to:
+    | '/agent-fees'
+    | '/ai'
+    | '/assets'
+    | '/case-files'
+    | '/case-flow'
+    | '/case-major-events'
+    | '/case-overview'
+    | '/case-timeline'
+    | '/claims'
+    | '/communications'
+    | '/deadlines'
+    | '/documents'
+    | '/expenses'
+    | '/notices'
+    | '/projects'
+    | '/risks'
+    | '/schedule'
+    | '/system-health'
+    | '/todos'
+    | '/worklogs'
+    | '/'
+  id:
+    | '__root__'
+    | '/_authenticated'
+    | '/_authenticated/agent-fees'
+    | '/_authenticated/ai'
+    | '/_authenticated/assets'
+    | '/_authenticated/case-files'
+    | '/_authenticated/case-flow'
+    | '/_authenticated/case-major-events'
+    | '/_authenticated/case-overview'
+    | '/_authenticated/case-timeline'
+    | '/_authenticated/claims'
+    | '/_authenticated/communications'
+    | '/_authenticated/deadlines'
+    | '/_authenticated/documents'
+    | '/_authenticated/expenses'
+    | '/_authenticated/notices'
+    | '/_authenticated/projects'
+    | '/_authenticated/risks'
+    | '/_authenticated/schedule'
+    | '/_authenticated/system-health'
+    | '/_authenticated/todos'
+    | '/_authenticated/worklogs'
+    | '/_authenticated/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   AuthenticatedRoute: typeof AuthenticatedRouteWithChildren
-  LoginRoute: typeof LoginRoute
 }
 
 declare module '@tanstack/react-router' {
   interface FileRoutesByPath {
-    '/login': {
-      id: '/login'
-      path: '/login'
-      fullPath: '/login'
-      preLoaderRoute: typeof LoginRouteImport
-      parentRoute: typeof rootRouteImport
-    }
     '/_authenticated': {
       id: '/_authenticated'
       path: ''
@@ -78,14 +311,194 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedIndexRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/worklogs': {
+      id: '/_authenticated/worklogs'
+      path: '/worklogs'
+      fullPath: '/worklogs'
+      preLoaderRoute: typeof AuthenticatedWorklogsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/todos': {
+      id: '/_authenticated/todos'
+      path: '/todos'
+      fullPath: '/todos'
+      preLoaderRoute: typeof AuthenticatedTodosRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/system-health': {
+      id: '/_authenticated/system-health'
+      path: '/system-health'
+      fullPath: '/system-health'
+      preLoaderRoute: typeof AuthenticatedSystemHealthRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/schedule': {
+      id: '/_authenticated/schedule'
+      path: '/schedule'
+      fullPath: '/schedule'
+      preLoaderRoute: typeof AuthenticatedScheduleRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/risks': {
+      id: '/_authenticated/risks'
+      path: '/risks'
+      fullPath: '/risks'
+      preLoaderRoute: typeof AuthenticatedRisksRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/projects': {
+      id: '/_authenticated/projects'
+      path: '/projects'
+      fullPath: '/projects'
+      preLoaderRoute: typeof AuthenticatedProjectsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/notices': {
+      id: '/_authenticated/notices'
+      path: '/notices'
+      fullPath: '/notices'
+      preLoaderRoute: typeof AuthenticatedNoticesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/expenses': {
+      id: '/_authenticated/expenses'
+      path: '/expenses'
+      fullPath: '/expenses'
+      preLoaderRoute: typeof AuthenticatedExpensesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/documents': {
+      id: '/_authenticated/documents'
+      path: '/documents'
+      fullPath: '/documents'
+      preLoaderRoute: typeof AuthenticatedDocumentsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/deadlines': {
+      id: '/_authenticated/deadlines'
+      path: '/deadlines'
+      fullPath: '/deadlines'
+      preLoaderRoute: typeof AuthenticatedDeadlinesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/communications': {
+      id: '/_authenticated/communications'
+      path: '/communications'
+      fullPath: '/communications'
+      preLoaderRoute: typeof AuthenticatedCommunicationsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/claims': {
+      id: '/_authenticated/claims'
+      path: '/claims'
+      fullPath: '/claims'
+      preLoaderRoute: typeof AuthenticatedClaimsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/case-timeline': {
+      id: '/_authenticated/case-timeline'
+      path: '/case-timeline'
+      fullPath: '/case-timeline'
+      preLoaderRoute: typeof AuthenticatedCaseTimelineRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/case-overview': {
+      id: '/_authenticated/case-overview'
+      path: '/case-overview'
+      fullPath: '/case-overview'
+      preLoaderRoute: typeof AuthenticatedCaseOverviewRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/case-major-events': {
+      id: '/_authenticated/case-major-events'
+      path: '/case-major-events'
+      fullPath: '/case-major-events'
+      preLoaderRoute: typeof AuthenticatedCaseMajorEventsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/case-flow': {
+      id: '/_authenticated/case-flow'
+      path: '/case-flow'
+      fullPath: '/case-flow'
+      preLoaderRoute: typeof AuthenticatedCaseFlowRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/case-files': {
+      id: '/_authenticated/case-files'
+      path: '/case-files'
+      fullPath: '/case-files'
+      preLoaderRoute: typeof AuthenticatedCaseFilesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/assets': {
+      id: '/_authenticated/assets'
+      path: '/assets'
+      fullPath: '/assets'
+      preLoaderRoute: typeof AuthenticatedAssetsRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/ai': {
+      id: '/_authenticated/ai'
+      path: '/ai'
+      fullPath: '/ai'
+      preLoaderRoute: typeof AuthenticatedAiRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/agent-fees': {
+      id: '/_authenticated/agent-fees'
+      path: '/agent-fees'
+      fullPath: '/agent-fees'
+      preLoaderRoute: typeof AuthenticatedAgentFeesRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
   }
 }
 
 interface AuthenticatedRouteChildren {
+  AuthenticatedAgentFeesRoute: typeof AuthenticatedAgentFeesRoute
+  AuthenticatedAiRoute: typeof AuthenticatedAiRoute
+  AuthenticatedAssetsRoute: typeof AuthenticatedAssetsRoute
+  AuthenticatedCaseFilesRoute: typeof AuthenticatedCaseFilesRoute
+  AuthenticatedCaseFlowRoute: typeof AuthenticatedCaseFlowRoute
+  AuthenticatedCaseMajorEventsRoute: typeof AuthenticatedCaseMajorEventsRoute
+  AuthenticatedCaseOverviewRoute: typeof AuthenticatedCaseOverviewRoute
+  AuthenticatedCaseTimelineRoute: typeof AuthenticatedCaseTimelineRoute
+  AuthenticatedClaimsRoute: typeof AuthenticatedClaimsRoute
+  AuthenticatedCommunicationsRoute: typeof AuthenticatedCommunicationsRoute
+  AuthenticatedDeadlinesRoute: typeof AuthenticatedDeadlinesRoute
+  AuthenticatedDocumentsRoute: typeof AuthenticatedDocumentsRoute
+  AuthenticatedExpensesRoute: typeof AuthenticatedExpensesRoute
+  AuthenticatedNoticesRoute: typeof AuthenticatedNoticesRoute
+  AuthenticatedProjectsRoute: typeof AuthenticatedProjectsRoute
+  AuthenticatedRisksRoute: typeof AuthenticatedRisksRoute
+  AuthenticatedScheduleRoute: typeof AuthenticatedScheduleRoute
+  AuthenticatedSystemHealthRoute: typeof AuthenticatedSystemHealthRoute
+  AuthenticatedTodosRoute: typeof AuthenticatedTodosRoute
+  AuthenticatedWorklogsRoute: typeof AuthenticatedWorklogsRoute
   AuthenticatedIndexRoute: typeof AuthenticatedIndexRoute
 }
 
 const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
+  AuthenticatedAgentFeesRoute: AuthenticatedAgentFeesRoute,
+  AuthenticatedAiRoute: AuthenticatedAiRoute,
+  AuthenticatedAssetsRoute: AuthenticatedAssetsRoute,
+  AuthenticatedCaseFilesRoute: AuthenticatedCaseFilesRoute,
+  AuthenticatedCaseFlowRoute: AuthenticatedCaseFlowRoute,
+  AuthenticatedCaseMajorEventsRoute: AuthenticatedCaseMajorEventsRoute,
+  AuthenticatedCaseOverviewRoute: AuthenticatedCaseOverviewRoute,
+  AuthenticatedCaseTimelineRoute: AuthenticatedCaseTimelineRoute,
+  AuthenticatedClaimsRoute: AuthenticatedClaimsRoute,
+  AuthenticatedCommunicationsRoute: AuthenticatedCommunicationsRoute,
+  AuthenticatedDeadlinesRoute: AuthenticatedDeadlinesRoute,
+  AuthenticatedDocumentsRoute: AuthenticatedDocumentsRoute,
+  AuthenticatedExpensesRoute: AuthenticatedExpensesRoute,
+  AuthenticatedNoticesRoute: AuthenticatedNoticesRoute,
+  AuthenticatedProjectsRoute: AuthenticatedProjectsRoute,
+  AuthenticatedRisksRoute: AuthenticatedRisksRoute,
+  AuthenticatedScheduleRoute: AuthenticatedScheduleRoute,
+  AuthenticatedSystemHealthRoute: AuthenticatedSystemHealthRoute,
+  AuthenticatedTodosRoute: AuthenticatedTodosRoute,
+  AuthenticatedWorklogsRoute: AuthenticatedWorklogsRoute,
   AuthenticatedIndexRoute: AuthenticatedIndexRoute,
 }
 
@@ -95,7 +508,6 @@ const AuthenticatedRouteWithChildren = AuthenticatedRoute._addFileChildren(
 
 const rootRouteChildren: RootRouteChildren = {
   AuthenticatedRoute: AuthenticatedRouteWithChildren,
-  LoginRoute: LoginRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

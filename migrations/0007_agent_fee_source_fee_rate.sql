@@ -1,0 +1,1 @@
+ALTER TABLE agent_fees ADD COLUMN source_fee_rate REAL NOT NULL DEFAULT 0;

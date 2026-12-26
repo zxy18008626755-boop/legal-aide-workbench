@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" role="img" aria-label="归序">
+  <rect x="8" y="8" width="240" height="240" rx="50" fill="#f3eee6"/>
+  <rect x="50" y="50" width="156" height="156" rx="16" fill="#a33b31"/>
+  <path d="M78 72H178V100H112V124H178V184H78V150H112" fill="none" stroke="#f8f0e7" stroke-width="18" stroke-linejoin="miter" stroke-linecap="square"/>
+</svg>

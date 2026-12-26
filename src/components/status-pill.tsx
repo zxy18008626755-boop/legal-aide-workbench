@@ -1,23 +1,36 @@
 import { cn } from "@/lib/utils";
 
-type Tone = "default" | "destructive" | "warning" | "info" | "success" | "muted";
+type Tone = "default" | "destructive" | "warning" | "info" | "success" | "muted" | "ai";
 
 const map: Record<Tone, string> = {
-  default: "bg-secondary text-secondary-foreground",
-  destructive: "bg-destructive/12 text-destructive border border-destructive/30",
-  warning: "bg-warning/15 text-warning-foreground border border-warning/40",
-  info: "bg-info/15 text-info border border-info/30",
-  success: "bg-success/15 text-success border border-success/30",
-  muted: "bg-muted text-muted-foreground border border-border",
+  default: "border border-slate-200 bg-slate-50 text-slate-700",
+  destructive:
+    "border border-red-200 bg-red-50 text-red-700 shadow-[inset_3px_0_0_rgb(220_38_38_/_0.55)]",
+  warning: "border border-amber-200 bg-amber-50 text-amber-800",
+  info: "border border-sky-200 bg-sky-50 text-sky-700",
+  success: "border border-emerald-200 bg-emerald-50 text-emerald-700",
+  muted: "border border-slate-200 bg-slate-100/70 text-slate-600",
+  ai: "border border-indigo-200 bg-indigo-50 text-indigo-700",
 };
 
-export function StatusPill({ tone = "default", children, className }: {
-  tone?: Tone; children: React.ReactNode; className?: string;
+export function StatusPill({
+  tone = "default",
+  children,
+  className,
+}: {
+  tone?: Tone;
+  children: React.ReactNode;
+  className?: string;
 }) {
   return (
-    <span className={cn(
-      "inline-flex items-center rounded-full px-2 py-0.5 text-[11px] font-medium whitespace-nowrap",
-      map[tone], className,
-    )}>{children}</span>
+    <span
+      className={cn(
+        "inline-flex min-h-6 items-center rounded-[4px] px-2.5 py-0.5 text-[11px] font-semibold leading-5 whitespace-nowrap",
+        map[tone],
+        className,
+      )}
+    >
+      {children}
+    </span>
   );
 }
